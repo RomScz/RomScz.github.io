@@ -1,0 +1,72 @@
+.area {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Both ribbons reach into the timeline, so their shading fades out before they hand over to it. */
+.intro {
+  inset-block-end: calc(var(--band) * var(--ribbon-overlap) * -1);
+}
+
+.outro {
+  inset-block-start: calc(var(--band) * var(--ribbon-overlap) * -1);
+}
+
+.stripes,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+/* The whole path has a length of 1, so an offset of 1 hides it entirely. */
+.stripes path {
+  stroke-dasharray: 1 1.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro .stripes path {
+    animation: draw 1.7s cubic-bezier(0.6, 0, 0.15, 1) backwards;
+  }
+
+  .intro .shade {
+    animation: appear 0.9s 1.2s ease-out backwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    .outro .stripes path {
+      animation: draw linear both;
+      animation-timeline: --outro;
+      animation-range: cover 15vh cover 75vh;
+    }
+
+    .outro {
+      view-timeline: --outro;
+    }
+
+    .outro .shade {
+      animation: appear linear both;
+      animation-timeline: --outro;
+      animation-range: cover 45vh cover 75vh;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

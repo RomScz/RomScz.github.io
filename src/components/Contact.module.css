@@ -1,0 +1,64 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff6e8;
+  background:
+    radial-gradient(60% 115% at 104% 108%, #e8a92e 0%, #e2702a 34%, transparent 82%),
+    radial-gradient(90% 100% at 55% 125%, #c93a2b 0%, transparent 75%), linear-gradient(170deg, #3a1020, #7d1d35 75%);
+}
+
+.section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  mix-blend-mode: overlay;
+}
+
+.content {
+  padding-block: clamp(4rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.email {
+  display: inline-block;
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 650;
+  font-size: clamp(1.05rem, 4.7vw, 3.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: inherit;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.18em;
+}
+
+.row {
+  margin-top: clamp(4rem, 11vw, 9rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.row ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.row li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+.row p {
+  margin: 0;
+}

@@ -1,0 +1,31 @@
+.section {
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 10vw, 9rem);
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+}
+
+@media (min-width: 48rem) {
+  .section {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.text {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.text p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+}
+
+/* The opening paragraph carries the pitch. */
+.text p:first-child {
+  max-width: 44ch;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 550;
+  line-height: 1.4;
+}

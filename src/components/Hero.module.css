@@ -1,0 +1,74 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(100svh, 62rem);
+  display: flex;
+}
+
+/* A warm glow, spilling into the next section so it never ends on a line. */
+.hero::before,
+.hero::after {
+  --falloff: radial-gradient(62% 48% at 100% 52%, #000, rgb(0 0 0 / 0.45) 45%, transparent);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -26rem;
+  background: var(--glow);
+  mask-image: var(--falloff);
+}
+
+/* The same glow again, kept only where the grain falls. */
+.hero::after {
+  mask-image: var(--falloff), var(--grain);
+  mask-composite: intersect;
+}
+
+.content {
+  position: relative;
+  /* Placed from the top, so nothing moves when the language and the text length change. */
+  align-self: start;
+  padding-block: clamp(6.5rem, 13svh, 9rem) calc(var(--band) * 2 + 2.5rem);
+}
+
+@media (orientation: portrait) {
+  .content {
+    padding-block-start: clamp(6.5rem, 18svh, 14rem);
+  }
+}
+
+.hero h1 {
+  margin: 0 0 0 -0.05em;
+  font-size: clamp(3rem, 17.2vw, 5.5rem);
+  font-stretch: 128%;
+  font-weight: 720;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 48rem) {
+  .hero h1 {
+    font-size: clamp(5.5rem, 10.4vw, 9.25rem);
+  }
+}
+
+.role {
+  margin: clamp(1.25rem, 3svh, 2rem) 0 0;
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 620;
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+}
+
+.actions {
+  margin-top: clamp(1.5rem, 3svh, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

@@ -1,0 +1,248 @@
+@font-face {
+  font-family: 'Anybody';
+  src: url('../assets/fonts/anybody.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('../assets/fonts/mona-sans.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces: the beige of early home computers, and a warm night. */
+  --paper: light-dark(#dfd9ca, #1a1213);
+  --raised: light-dark(#ebe7dc, #2a1e1f);
+  --ink: light-dark(#1e1613, #f2e9dc);
+  --muted: light-dark(#5a4e45, #bcae9f);
+  --accent: light-dark(#a8301f, #f08a4a);
+  --rule: light-dark(rgb(30 22 19 / 0.22), rgb(242 233 220 / 0.2));
+  --hover: light-dark(rgb(30 22 19 / 0.09), rgb(242 233 220 / 0.12));
+  --glass: light-dark(rgb(235 231 220 / 0.72), rgb(38 27 28 / 0.7));
+  --glass-edge: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12));
+
+  /* Livery */
+  --stripe-1: #e8a92e;
+  --stripe-2: #e2702a;
+  --stripe-3: #c93a2b;
+  --stripe-4: light-dark(#7d1d35, #8f2541);
+  --stripe-5: light-dark(#1f4a57, #2b6273);
+  --stripe-shade: #2a0d14;
+  --stripe-stops:
+    var(--stripe-1) 20%, var(--stripe-2) 0 40%, var(--stripe-3) 0 60%, var(--stripe-4) 0 80%, var(--stripe-5) 0;
+  --stripes-vertical: linear-gradient(90deg, var(--stripe-stops));
+  --stripes-horizontal: linear-gradient(var(--stripe-stops));
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 3 0 0 0 -1.1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --glow: light-dark(rgb(226 104 38 / 0.6), rgb(201 58 43 / 0.5));
+
+  /* Layout: everything about the ribbon derives from the width of one stripe. */
+  --stripe: 7px;
+  --band: calc(var(--stripe) * 5);
+  --ribbon-overlap: 3.6;
+  --lane-gap: 1.5rem;
+  --roundel: 2.875rem;
+
+  --font-display: 'Anybody', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --font-text: 'Mona Sans', -apple-system, 'Segoe UI', sans-serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --stripe: 14px;
+    --lane-gap: 2.75rem;
+    --roundel: 3.5rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  :root {
+    --stripe: 24px;
+    --lane-gap: 5rem;
+    --roundel: 4.75rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The cross-fade between languages (see lib/navigation.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-stretch: 116%;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+h4 {
+  font-stretch: 108%;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--stripe-2);
+  color: #1e1613;
+}
+
+.wrap {
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  width: min(100% - 2 * var(--gutter), 77.5rem);
+  margin-inline: auto;
+}
+
+/*
+ * Centring can land on half a pixel, where the drawn ribbon and the timeline
+ * round differently and a one-pixel step appears. Multiples of 4px stay whole
+ * at every usual display scale (100, 125, 150, 175%).
+ */
+@supports (margin: round(down, 50%, 4px)) {
+  .wrap {
+    margin-inline-start: round(down, max(var(--gutter), 50% - 38.75rem), 4px);
+  }
+}
+
+.ribbon-lane {
+  display: block;
+  width: var(--band);
+}
+
+.button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button small {
+  font-size: 0.875rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-quiet:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button-light {
+  background: #fff6e8;
+  color: #1e1613;
+  box-shadow: none;
+}
+
+.button-light:hover {
+  background: #fff;
+  color: #1e1613;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  translate: 0 -200%;
+}
+
+.skip-link:focus {
+  translate: 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

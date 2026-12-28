@@ -1,0 +1,7 @@
+node_modules
+# Old site's files, kept on this computer only: the old CVs contain home addresses
+archive
+dist
+.ssr
+*.local
+.DS_Store

@@ -1,0 +1,168 @@
+.section {
+  position: relative;
+}
+
+.timeline {
+  position: relative;
+  /* Keeps the last year above the ribbon that sweeps out below it. */
+  z-index: 1;
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
+}
+
+.timeline > h2,
+.jobs {
+  margin-inline-start: calc(var(--band) + var(--lane-gap));
+}
+
+.track {
+  position: absolute;
+  /* Overlaps the drawn ribbons by a pixel so no seam shows. */
+  inset-block: calc(var(--band) * var(--ribbon-overlap) - 1px);
+  background: var(--stripes-vertical);
+}
+
+/* The stripes run ahead as the page scrolls: their tip stays 85% down the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track {
+      animation: run linear both;
+      animation-timeline: view();
+      animation-range: entry 15% exit 15%;
+    }
+  }
+}
+
+@keyframes run {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.exit {
+  position: relative;
+  height: calc(var(--band) * 1.6);
+}
+
+.jobs {
+  list-style: none;
+  padding: 0;
+  margin-block: clamp(2rem, 5vw, 4rem) 0;
+  display: grid;
+  gap: clamp(4rem, 8vw, 7rem);
+}
+
+.job {
+  position: relative;
+}
+
+/* A race number on the livery. */
+.roundel {
+  position: absolute;
+  inset-block-start: -0.35rem;
+  inset-inline-start: calc((var(--band) / 2 + var(--lane-gap)) * -1);
+  translate: -50% 0;
+  width: var(--roundel);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7f3ea;
+  color: #1e1613;
+  font-family: var(--font-display);
+  font-stretch: 92%;
+  font-weight: 750;
+  font-size: calc(var(--roundel) * 0.31);
+  line-height: 1;
+}
+
+.jobHeader h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  line-height: 1.05;
+}
+
+@media (max-width: 47.99rem) {
+  .jobHeader h3 {
+    font-stretch: 98%;
+  }
+}
+
+.role {
+  margin: 0.6rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.facts {
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  color: var(--muted);
+}
+
+.mission {
+  margin-top: 2rem;
+}
+
+.mission h4 {
+  margin: 0 0 1rem;
+  font-size: 1.1875rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.mission h4 span {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.highlights {
+  margin: 0 0 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.highlights > div {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--ink);
+}
+
+.highlights dt {
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  font-weight: 680;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.highlights dd {
+  margin: 0.5rem 0 0;
+}
+
+.points {
+  list-style: disc;
+  max-width: 72ch;
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.points li::marker {
+  color: var(--accent);
+}
+
+.stack {
+  margin: 1.5rem 0 0;
+  max-width: 72ch;
+  color: var(--muted);
+}
