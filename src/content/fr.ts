@@ -165,7 +165,7 @@ export const fr: Content = {
     paragraphs: [
       'Ma force, c’est d’arriver sur un projet que je ne connais pas, de le comprendre vite et d’y être utile tôt. Je livre des fonctionnalités complexes sur des bases de code très différentes, avec un code propre, maintenable et accessible.',
       'J’aime autant faire avancer le produit que l’équipe. C’est ce qui m’a mené au rôle de Scrum Master, en plus du développement.',
-      'Le reste du temps, je suis la Formule 1 et le sport automobile, je suis fan d’Apple et j’ai un faible pour le design rétro. Les bandes qui traversent ce site viennent de là.',
+      'Le reste du temps, je suis la Formule 1 et le sport automobile. L’innovation me passionne aussi, et les entreprises que je regarde de plus près sont Porsche, Mercedes, Apple et Anthropic, pour leurs valeurs. Enfin, j’ai un faible pour le design rétro : les bandes qui traversent ce site viennent de là.',
     ],
   },
   contact: { heading: 'Me contacter', location: 'Suresnes, région parisienne' },

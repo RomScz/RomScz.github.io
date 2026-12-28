@@ -165,7 +165,7 @@ export const en: Content = {
     paragraphs: [
       'My core strength is joining a project I have never seen, understanding it fast and adding value early. I ship complex features across very different codebases, with clean, maintainable and accessible code.',
       'I enjoy moving the team forward as much as the product. That is what led me to the Scrum Master role, alongside development.',
-      'The rest of the time I follow Formula 1 and motorsport, I am an Apple fan, and I have a soft spot for retro design. That is where the stripes running through this site come from.',
+      'The rest of the time I follow Formula 1 and motorsport. I am also passionate about innovation, and the companies I watch most closely are Porsche, Mercedes, Apple and Anthropic, for their values. Finally, I have a soft spot for retro design, which is where the stripes running through this site come from.',
     ],
   },
   contact: { heading: 'Get in touch', location: 'Suresnes, Paris area, France' },

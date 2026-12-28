@@ -19,14 +19,15 @@
 
   /* Surfaces: the beige of early home computers, and a warm night. */
   --paper: light-dark(#dfd9ca, #1a1213);
-  --raised: light-dark(#ebe7dc, #2a1e1f);
   --ink: light-dark(#1e1613, #f2e9dc);
   --muted: light-dark(#5a4e45, #bcae9f);
   --accent: light-dark(#a8301f, #f08a4a);
   --rule: light-dark(rgb(30 22 19 / 0.22), rgb(242 233 220 / 0.2));
   --hover: light-dark(rgb(30 22 19 / 0.09), rgb(242 233 220 / 0.12));
   --glass: light-dark(rgb(235 231 220 / 0.72), rgb(38 27 28 / 0.7));
+  --glass-thin: light-dark(rgb(235 231 220 / 0.5), rgb(38 27 28 / 0.52));
   --glass-edge: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12));
+  --glass-sheen: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.08));
 
   /* Livery */
   --stripe-1: #e8a92e;
@@ -49,6 +50,8 @@
   --ribbon-overlap: 3.6;
   --lane-gap: 1.5rem;
   --roundel: 2.875rem;
+
+  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
 
   --font-display: 'Anybody', 'Arial Black', 'Helvetica Neue', sans-serif;
   --font-text: 'Mona Sans', -apple-system, 'Segoe UI', sans-serif;

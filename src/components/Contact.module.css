@@ -43,15 +43,7 @@
   gap: 1rem 2rem;
 }
 
-.row ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 1.5rem;
-}
-
-.row li a {
+.profile {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;

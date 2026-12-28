@@ -1,5 +1,5 @@
 import { useLocale } from '../content'
-import { EMAIL, PROFILES } from '../content/site'
+import { EMAIL, LINKEDIN } from '../content/site'
 import styles from './Contact.module.css'
 import { CvLink } from './CvLink'
 
@@ -15,15 +15,9 @@ export function Contact() {
         </a>
         <div className={styles.row}>
           <CvLink className="button button-light" />
-          <ul>
-            {PROFILES.map(({ name, href }) => (
-              <li key={name}>
-                <a href={href} rel="me">
-                  {name}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <a className={styles.profile} href={LINKEDIN} rel="me">
+            LinkedIn
+          </a>
           <p>{contact.location}</p>
         </div>
       </div>
