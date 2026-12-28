@@ -23,6 +23,12 @@
   fill: none;
 }
 
+/* Marks the end of the intro, where the timeline takes over. */
+.cue {
+  position: absolute;
+  inset: auto 0 0;
+}
+
 /* The whole path has a length of 1, so an offset of 1 hides it entirely. */
 .stripes path {
   stroke-dasharray: 1 1.2;
@@ -30,7 +36,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .intro .stripes path {
-    animation: draw 1.7s cubic-bezier(0.6, 0, 0.15, 1) backwards;
+    /* Still moving when it ends, so the timeline carries on at the same pace. */
+    animation: draw var(--intro-duration) cubic-bezier(0.5, 0, 0.6, 0.85) backwards;
   }
 
   .intro .shade {

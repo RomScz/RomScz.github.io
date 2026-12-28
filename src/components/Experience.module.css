@@ -18,17 +18,41 @@
   position: absolute;
   /* Overlaps the drawn ribbons by a pixel so no seam shows. */
   inset-block: calc(var(--band) * var(--ribbon-overlap) - 1px);
-  background: var(--stripes-vertical);
+  background: var(--stripes-vertical) no-repeat;
 }
 
-/* The stripes run ahead as the page scrolls: their tip stays 85% down the screen. */
+/*
+ * Two things hold the stripes back. The clock: they only start once the ribbon
+ * above has reached them. The scroll: their tip stays 85% down the screen.
+ */
 @media (prefers-reduced-motion: no-preference) {
+  .track {
+    background-size: 100% 0;
+  }
+
+  :global(:root:has([data-intro-drawing])) .track {
+    animation: follow 0.8s var(--intro-duration) cubic-bezier(0.3, 0.1, 0.8, 0.6) both;
+  }
+
   @supports (animation-timeline: view()) {
-    .track {
-      animation: run linear both;
-      animation-timeline: view();
-      animation-range: entry 15% exit 15%;
+    :global(:root:has([data-intro-drawing])) .track {
+      animation:
+        follow 0.8s var(--intro-duration) cubic-bezier(0.3, 0.1, 0.8, 0.6) both,
+        run linear both;
+      animation-timeline: auto, view();
+      animation-range:
+        normal,
+        entry 15% exit 15%;
     }
+  }
+}
+
+@keyframes follow {
+  from {
+    background-size: 100% 0;
+  }
+  to {
+    background-size: 100% 100%;
   }
 }
 

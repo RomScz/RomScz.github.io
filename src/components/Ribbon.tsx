@@ -1,4 +1,5 @@
-import { useId } from 'react'
+import { useId, useRef } from 'react'
+import { useHurriedIntro } from '../hooks/useHurriedIntro'
 import { useRibbonFrame, type RibbonFrame } from '../hooks/useRibbonFrame'
 import { offsetPath, ribbonStripes, STRIPE_COUNT, type Point } from '../lib/ribbon'
 import styles from './Ribbon.module.css'
@@ -50,8 +51,16 @@ export function Ribbon({ variant }: { variant: Variant }) {
         <span ref={laneRef} className="ribbon-lane" />
       </div>
       {frame && <Artwork variant={variant} frame={frame} />}
+      {frame && variant === 'intro' && <IntroCue />}
     </div>
   )
+}
+
+/** Present once the intro is being drawn: the timeline waits for it (see Experience.module.css). */
+function IntroCue() {
+  const ref = useRef<HTMLSpanElement>(null)
+  useHurriedIntro(ref)
+  return <span ref={ref} className={styles.cue} data-intro-drawing="" />
 }
 
 function Artwork({ variant, frame }: { variant: Variant; frame: RibbonFrame }) {
