@@ -14,7 +14,8 @@
 }
 
 :root {
-  color-scheme: light dark;
+  /* Light for everyone at first. Dark is a choice, made with the button in the header. */
+  color-scheme: light;
 
   /* Surfaces: the beige of early home computers, and a warm night. */
   --paper: light-dark(#dfd9ca, #1a1213);
@@ -51,10 +52,6 @@
 
   --font-display: 'Anybody', 'Arial Black', 'Helvetica Neue', sans-serif;
   --font-text: 'Mona Sans', -apple-system, 'Segoe UI', sans-serif;
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
