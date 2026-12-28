@@ -13,29 +13,29 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('App', () => {
-  it('serves French at the root and English under /en/', () => {
+  it('serves English at the root and French under /fr/', () => {
     visit('/')
-    expect(screen.getByRole('heading', { name: 'Expérience' })).toBeTruthy()
-    expect(document.documentElement.lang).toBe('fr')
-    cleanup()
-
-    visit('/en/')
     expect(screen.getByRole('heading', { name: 'Experience' })).toBeTruthy()
     expect(document.documentElement.lang).toBe('en')
+    cleanup()
+
+    visit('/fr/')
+    expect(screen.getByRole('heading', { name: 'Expérience' })).toBeTruthy()
+    expect(document.documentElement.lang).toBe('fr')
   })
 
   it('switches language in place and updates the address', () => {
     visit('/')
-    fireEvent.click(screen.getByRole('link', { name: /English/ }))
+    fireEvent.click(screen.getByRole('link', { name: /Français/ }))
 
-    expect(window.location.pathname).toBe('/en/')
-    expect(screen.getByRole('heading', { name: 'Tech specs' })).toBeTruthy()
-    expect(document.title).toContain('software engineer')
+    expect(window.location.pathname).toBe('/fr/')
+    expect(screen.getByRole('heading', { name: 'Expérience' })).toBeTruthy()
+    expect(document.title).toContain('ingénieur logiciel')
   })
 
   it.each([
-    { path: '/', label: /Télécharger mon CV/, file: 'CV_Romain_SCONZA_FR.pdf' },
-    { path: '/en/', label: /Download my CV/, file: 'CV_Romain_SCONZA_EN.pdf' },
+    { path: '/fr/', label: /Télécharger mon CV/, file: 'CV_Romain_SCONZA_FR.pdf' },
+    { path: '/', label: /Download my CV/, file: 'CV_Romain_SCONZA_EN.pdf' },
   ])('offers the CV in the language of $path', ({ path, label, file }) => {
     visit(path)
     const links = screen.getAllByRole('link', { name: label })
@@ -49,6 +49,6 @@ describe('App', () => {
 
   it('shows the not-found page for unknown addresses', () => {
     visit('/bigdata.html')
-    expect(screen.getByRole('heading', { name: 'Sortie de piste' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Off track' })).toBeTruthy()
   })
 })

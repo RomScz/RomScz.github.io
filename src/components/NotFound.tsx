@@ -5,12 +5,12 @@ import styles from './NotFound.module.css'
 export function NotFound() {
   return (
     <main className={`wrap ${styles.page}`}>
-      <h1>Sortie de piste</h1>
+      <h1>Off track</h1>
       <p>
-        Cette page n’existe pas ou plus. <a href={PATHS.fr}>Retour à l’accueil</a>
+        This page does not exist. <a href={PATHS.en}>Back to the home page</a>
       </p>
-      <p lang="en">
-        Off track: this page does not exist. <a href={PATHS.en}>Back to the home page</a>
+      <p lang="fr">
+        Sortie de piste : cette page n’existe pas ou plus. <a href={PATHS.fr}>Retour à l’accueil</a>
       </p>
       <div className={styles.stripes} aria-hidden="true" />
     </main>

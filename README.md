@@ -1,6 +1,6 @@
 # romain-sconza.com
 
-Mon site personnel, en français (`/`) et en anglais (`/en/`).
+Mon site personnel, en anglais (`/`, la version par défaut) et en français (`/fr/`). L'ancienne adresse `/en/` renvoie vers `/`.
 
 React 19, TypeScript et Vite. Les pages sont prérendues en HTML statique, puis hydratées. Aucune autre dépendance à l'exécution.
 

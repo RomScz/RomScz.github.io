@@ -6,7 +6,7 @@ import type { Content } from './types'
 
 export const CONTENT: Record<Locale, Content> = { fr, en }
 
-export const LocaleContext = createContext<Locale>('fr')
+export const LocaleContext = createContext<Locale>('en')
 
 export function useLocale() {
   const locale = use(LocaleContext)

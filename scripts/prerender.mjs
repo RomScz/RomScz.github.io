@@ -20,7 +20,7 @@ const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 
 const alternates = [
   ...LOCALES.map((locale) => `<link rel="alternate" hreflang="${locale}" href="${siteUrl}${PATHS[locale]}" />`),
-  `<link rel="alternate" hreflang="x-default" href="${siteUrl}${PATHS.fr}" />`,
+  `<link rel="alternate" hreflang="x-default" href="${siteUrl}${PATHS.en}" />`,
 ]
 
 function headFor(locale) {
@@ -43,7 +43,7 @@ function headFor(locale) {
 async function writePage(file, { lang, head, body }) {
   // Replacer functions, because "$" is special in replacement strings.
   const html = template
-    .replace('<html lang="fr">', () => `<html lang="${lang}">`)
+    .replace('<html lang="en">', () => `<html lang="${lang}">`)
     .replace('<!--app-head-->', () => head)
     .replace('<!--app-html-->', () => body)
 
@@ -61,10 +61,25 @@ for (const locale of LOCALES) {
 }
 
 await writePage('404.html', {
-  lang: 'fr',
-  head: '<title>Page introuvable, Romain Sconza</title>\n    <meta name="robots" content="noindex" />',
+  lang: 'en',
+  head: '<title>Page not found, Romain Sconza</title>\n    <meta name="robots" content="noindex" />',
   body: render('/404'),
 })
+
+// English lived under /en/ when the site launched. GitHub Pages has no redirects, so a page does it.
+await mkdir(join(dist, 'en'), { recursive: true })
+await writeFile(
+  join(dist, 'en', 'index.html'),
+  `<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Romain Sconza</title>
+  <link rel="canonical" href="${siteUrl}${PATHS.en}" />
+  <meta http-equiv="refresh" content="0; url=${PATHS.en}" />
+  <a href="${PATHS.en}">Romain Sconza</a>
+</html>
+`,
+)
 
 const urls = LOCALES.map((locale) => `  <url><loc>${siteUrl}${PATHS[locale]}</loc></url>`).join('\n')
 await writeFile(
