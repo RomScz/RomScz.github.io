@@ -2,7 +2,7 @@ import type { Content } from './types'
 
 export const en: Content = {
   meta: {
-    title: 'Romain Sconza, React and TypeScript software engineer',
+    title: 'Romain Sconza, software engineer',
     description:
       'Software engineer at Sopra Steria in Paris. React and TypeScript applications, agentic development, certified Scrum Master. Experience with Airbus and STMicroelectronics.',
   },

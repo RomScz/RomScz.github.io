@@ -2,7 +2,7 @@ import type { Content } from './types'
 
 export const fr: Content = {
   meta: {
-    title: 'Romain Sconza, ingénieur logiciel React et TypeScript',
+    title: 'Romain Sconza, ingénieur logiciel',
     description:
       'Ingénieur logiciel chez Sopra Steria, à Paris. Applications React et TypeScript, développement agentique, Scrum Master certifié. Expériences avec Airbus et STMicroelectronics.',
   },

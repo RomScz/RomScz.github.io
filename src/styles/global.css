@@ -95,30 +95,9 @@ html {
   }
 }
 
-/* A scrollbar cut from the ribbon. Phones keep their own, which hides by itself. */
-@media (hover: hover) and (pointer: fine) {
-  ::-webkit-scrollbar {
-    width: 16px;
-    height: 16px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--paper);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    min-height: 5rem;
-    border: 3px solid transparent;
-    border-radius: 999px;
-    background: var(--stripes-vertical) padding-box;
-  }
-}
-
-/* Firefox only takes two flat colours. */
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-color: var(--stripe-3) var(--paper);
-  }
+/* Where the ribbon scrollbar is not shown (see components/Scrollbar.tsx). */
+html {
+  scrollbar-color: var(--stripe-3) var(--paper);
 }
 
 /* The cross-fade between languages (see lib/navigation.ts). */

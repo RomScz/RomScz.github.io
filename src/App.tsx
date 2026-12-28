@@ -5,6 +5,7 @@ import { Experience } from './components/Experience'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { NotFound } from './components/NotFound'
+import { Scrollbar } from './components/Scrollbar'
 import { Skills } from './components/Skills'
 import { CONTENT, LocaleContext } from './content'
 import { localeFromPath, type Locale } from './lib/locale'
@@ -36,6 +37,7 @@ function Home({ locale }: { locale: Locale }) {
         <About />
         <Contact />
       </main>
+      <Scrollbar />
     </LocaleContext>
   )
 }

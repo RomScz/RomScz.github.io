@@ -1,0 +1,39 @@
+.rail {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (scripting: enabled) and (forced-colors: none) {
+  :global(html:has([data-scrollbar])) {
+    scrollbar-width: none;
+  }
+
+  /* Safari before 18.2 */
+  :global(html:has([data-scrollbar])::-webkit-scrollbar) {
+    display: none;
+  }
+
+  .rail {
+    position: fixed;
+    z-index: 5;
+    inset: 3px 0 3px auto;
+    width: 16px;
+    display: block;
+    touch-action: none;
+  }
+}
+
+.thumb {
+  width: 10px;
+  min-height: 5rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: var(--stripes-vertical);
+  /* Keeps its outline when it passes over the ribbon itself. */
+  box-shadow: 0 0 0 1px var(--glass-edge);
+}
+
+@media print {
+  .rail {
+    display: none;
+  }
+}
